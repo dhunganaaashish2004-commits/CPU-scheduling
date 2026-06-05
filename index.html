@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CPU Scheduling Solver</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="CPU scheduling solver">
+        <aside class="panel controls-panel">
+          <div class="brand">
+            <div class="chip-visual" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div>
+              <p class="eyebrow">CPU Scheduling</p>
+              <h1>Solver</h1>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="algorithm">Algorithm</label>
+            <select id="algorithm">
+              <option value="fcfs">FCFS</option>
+              <option value="sjf">SJF</option>
+              <option value="srtf">SRTF</option>
+              <option value="priority">Priority</option>
+              <option value="rr">Round Robin</option>
+            </select>
+          </div>
+
+          <div class="split">
+            <div class="control-group" id="quantumGroup">
+              <label for="quantum">Quantum</label>
+              <input id="quantum" min="1" step="1" type="number" value="2">
+            </div>
+            <label class="toggle" id="priorityMode">
+              <input id="preemptivePriority" type="checkbox">
+              <span>Preemptive priority</span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label for="processCount">Quick load</label>
+            <div class="button-row">
+              <button class="icon-button" id="loadSample" title="Load sample data" type="button">↺</button>
+              <button class="icon-button" id="clearAll" title="Clear processes" type="button">×</button>
+              <button class="primary-button" id="addProcess" type="button">Add process</button>
+            </div>
+          </div>
+
+          <div class="legend" aria-label="Scheduling colors">
+            <span><i class="color cpu"></i>CPU time</span>
+            <span><i class="color idle"></i>Idle</span>
+            <span><i class="color wait"></i>Wait</span>
+          </div>
+        </aside>
+
+        <section class="main-stage">
+          <div class="panel input-panel">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Input</p>
+                <h2>Process Table</h2>
+              </div>
+              <output id="status" aria-live="polite"></output>
+            </div>
+            <div class="table-wrap">
+              <table class="process-table">
+                <thead>
+                  <tr>
+                    <th>PID</th>
+                    <th>Arrival</th>
+                    <th>Burst</th>
+                    <th>Priority</th>
+                    <th><span class="sr-only">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody id="processBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel gantt-panel">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Timeline</p>
+                <h2 id="chartTitle">FCFS Schedule</h2>
+              </div>
+              <div class="metric-strip" id="metricStrip"></div>
+            </div>
+            <div class="gantt-scroll">
+              <div class="gantt" id="gantt"></div>
+            </div>
+          </div>
+
+          <div class="results-grid">
+            <div class="panel">
+              <div class="section-title compact">
+                <div>
+                  <p class="eyebrow">Output</p>
+                  <h2>Results</h2>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="result-table">
+                  <thead>
+                    <tr>
+                      <th>PID</th>
+                      <th>AT</th>
+                      <th>BT</th>
+                      <th>Priority</th>
+                      <th>CT</th>
+                      <th>TAT</th>
+                      <th>WT</th>
+                      <th>RT</th>
+                    </tr>
+                  </thead>
+                  <tbody id="resultBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel compare-panel">
+              <div class="section-title compact">
+                <div>
+                  <p class="eyebrow">Compare</p>
+                  <h2>Average Times</h2>
+                </div>
+              </div>
+              <div class="compare-list" id="compareList"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
